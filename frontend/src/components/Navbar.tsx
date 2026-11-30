@@ -26,7 +26,7 @@ export const Navbar: React.FC = () => {
   }, [user, location.pathname]);
 
   const navLinks = [
-    { name: "Dashboard", path: "/" },
+    { name: "Dashboard", path: "/dashboard" },
     { name: "Groups", path: "/groups" },
     { name: "Expenses", path: "/expenses" },
     { name: "Balances", path: "/balances" },
@@ -49,7 +49,7 @@ export const Navbar: React.FC = () => {
         <div className="flex justify-between h-16 items-center">
           {/* Logo & Brand */}
           <div className="flex items-center space-x-3">
-            <Link to="/" className="flex items-center space-x-2">
+            <Link to="/dashboard" className="flex items-center space-x-2">
               <div className="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-lg shadow-sm">
                 $
               </div>
@@ -63,9 +63,8 @@ export const Navbar: React.FC = () => {
           <nav className="hidden md:flex items-center space-x-1">
             {navLinks.map((link) => {
               const isActive =
-                link.path === "/"
-                  ? location.pathname === "/"
-                  : location.pathname.startsWith(link.path);
+                location.pathname === link.path ||
+                location.pathname.startsWith(`${link.path}/`);
               return (
                 <Link
                   key={link.path}
@@ -156,9 +155,8 @@ export const Navbar: React.FC = () => {
         <div className="md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1">
           {navLinks.map((link) => {
             const isActive =
-              link.path === "/"
-                ? location.pathname === "/"
-                : location.pathname.startsWith(link.path);
+              location.pathname === link.path ||
+              location.pathname.startsWith(`${link.path}/`);
             return (
               <Link
                 key={link.path}

@@ -61,7 +61,7 @@ export const Register: React.FC = () => {
         email: email.trim().toLowerCase(),
         password,
       });
-      navigate("/", { replace: true });
+      navigate("/dashboard", { replace: true });
     } catch (err: unknown) {
       if (err && typeof err === "object" && "response" in err) {
         const axiosErr = err as { response?: { data?: { detail?: string } } };

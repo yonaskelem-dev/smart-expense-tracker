@@ -15,6 +15,7 @@ import Expenses from "./pages/Expenses";
 import Balances from "./pages/Balances";
 import Invitations from "./pages/Invitations";
 import Profile from "./pages/Profile";
+import LandingPage from "./pages/LandingPage";
 import Chatbot from "./components/Chatbot";
 
 // Layout for all authenticated application screens
@@ -38,7 +39,8 @@ export const App: React.FC = () => {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          {/* Public Auth Routes */}
+          {/* Public Routes */}
+          <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
 
@@ -50,7 +52,7 @@ export const App: React.FC = () => {
               </ProtectedRoute>
             }
           >
-            <Route path="/" element={<Dashboard />} />
+            <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/groups" element={<Groups />} />
             <Route path="/groups/:groupId" element={<GroupDetails />} />
             <Route path="/expenses" element={<Expenses />} />
