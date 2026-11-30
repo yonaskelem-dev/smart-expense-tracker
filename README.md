@@ -94,3 +94,134 @@ Backend settings are read from `backend/.env`:
 Never commit `.env` files, API keys, database credentials, or production
 secrets. The AI Assistant sends the authenticated user's relevant group,
 balance, and recent-expense context to the Gemini API to answer questions.
+
+## Deploy with Vercel and Neon
+
+The frontend and backend are deployed as separate Vercel projects. This keeps
+the Vite build settings and the FastAPI Python runtime in their own roots.
+
+### 1. Create a Neon PostgreSQL database
+
+1. Create an account at Neon and create a project.
+2. Create or select a database (the normal default is `neondb`).
+3. Open the database connection details and copy the pooled or direct
+   PostgreSQL connection string.
+4. Convert the URL scheme from `postgresql://` to
+   `postgresql+psycopg://` so SQLAlchemy uses the installed Psycopg driver.
+5. Add `sslmode=require` if Neon did not include it in the copied URL.
+
+Example shape:
+
+```text
+postgresql+psycopg://USER:PASSWORD@HOST/neondb?sslmode=require
+```
+
+Never paste this string into README files, screenshots, source code, or Git
+commits. Save it only in `backend/.env` locally and in Vercel environment
+settings for the backend project.
+
+### 2. Prepare local backend environment
+
+From the repository root:
+
+```powershell
+cd backend
+Copy-Item .env.example .env
+```
+
+Set `backend/.env` like this:
+
+```dotenv
+DATABASE_URL=postgresql+psycopg://USER:PASSWORD@HOST/neondb?sslmode=require
+SECRET_KEY=<generate-a-long-random-private-value>
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=60
+FRONTEND_ORIGIN=https://your-frontend-project.vercel.app
+GEMINI_API_KEY=<optional-gemini-api-key>
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
+
+Generate a suitable secret in PowerShell:
+
+```powershell
+-join ((1..64) | ForEach-Object { [char](Get-Random -Minimum 33 -Maximum 126) })
+```
+
+Apply migrations to Neon before deploying:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+alembic upgrade head
+```
+
+Both `.env` and `backend/.env` are ignored by Git. Keep only
+`backend/.env.example` committed.
+
+### 3. Deploy the backend Vercel project
+
+1. Push the repository to GitHub.
+2. In Vercel, choose **Add New > Project** and import the repository.
+3. Set **Root Directory** to `backend`.
+4. Keep the framework preset as **Other** if Vercel does not detect FastAPI.
+5. Open **Environment Variables** and add:
+
+| Name | Value |
+| --- | --- |
+| `DATABASE_URL` | Neon PostgreSQL URL using `postgresql+psycopg://` |
+| `SECRET_KEY` | The private random secret used for JWT signing |
+| `ALGORITHM` | `HS256` |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | `60` |
+| `FRONTEND_ORIGIN` | `https://your-frontend-project.vercel.app` |
+| `GEMINI_API_KEY` | Optional Gemini key; required only for Gemini replies |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` |
+
+6. Enable variables for Production and, if needed, Preview.
+7. Deploy the project.
+8. Confirm `https://your-backend-project.vercel.app/` returns the running API
+   message and `/docs` opens Swagger.
+
+Set `FRONTEND_ORIGIN` only after the frontend URL exists. Redeploy the backend
+after changing CORS settings.
+
+### 4. Deploy the frontend Vercel project
+
+1. Create another Vercel project from the same GitHub repository.
+2. Set **Root Directory** to `frontend`.
+3. Select the **Vite** framework preset.
+4. Confirm the build command is `npm run build`.
+5. Confirm the output directory is `dist`.
+6. Add this frontend environment variable:
+
+| Name | Value |
+| --- | --- |
+| `VITE_API_URL` | `https://your-backend-project.vercel.app/api/v1` |
+
+7. Deploy the frontend project.
+8. Copy the final frontend URL, for example
+   `https://smart-expense-tracker.vercel.app`.
+
+Frontend variables are embedded into the browser bundle and are therefore
+public. Never put `DATABASE_URL`, `SECRET_KEY`, or `GEMINI_API_KEY` in a
+`VITE_*` variable or in `frontend/.env`.
+
+### 5. Add the frontend URL to the backend
+
+1. Open the backend Vercel project settings.
+2. Update `FRONTEND_ORIGIN` to the exact deployed frontend origin, with no
+   trailing `/api/v1` path.
+3. Redeploy the backend project.
+
+Also redeploy the frontend if `VITE_API_URL` is changed.
+
+### 6. Verify the deployment
+
+Use a browser or PowerShell:
+
+```powershell
+Invoke-RestMethod "https://your-backend-project.vercel.app/"
+Invoke-RestMethod "https://your-backend-project.vercel.app/docs"
+```
+
+Then open the frontend URL, register a user, create a group, add an expense,
+and verify that API calls work from browser developer tools.

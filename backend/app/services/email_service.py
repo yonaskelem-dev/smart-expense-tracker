@@ -1,6 +1,8 @@
 import logging
 from decimal import Decimal
 
+from app.core.config import FRONTEND_ORIGIN
+
 logger = logging.getLogger("email_service")
 
 def send_invitation_email(
@@ -20,7 +22,7 @@ Hello,
 {inviter_name} has invited you to join the expense-sharing group "{group_name}" on Smart Expense Tracker.
 
 To accept or decline this invitation, log in to your account at:
-http://localhost:5173/
+{FRONTEND_ORIGIN}/
 
 Once logged in, you will see this pending invitation on your dashboard where you can review, accept, or decline it.
 
@@ -53,7 +55,7 @@ Great news! {payer_name} has just recorded a repayment of ${amount} to you in th
 Your outstanding balance in this group has been updated accordingly.
 
 To check your updated balances and group details, visit:
-http://localhost:5173/
+{FRONTEND_ORIGIN}/
 
 Best regards,
 The Smart Expense Tracker Team
