@@ -225,3 +225,5 @@ Invoke-RestMethod "https://your-backend-project.vercel.app/docs"
 
 Then open the frontend URL, register a user, create a group, add an expense,
 and verify that API calls work from browser developer tools.
+
+you can see the project here: https://smart-expense-tracker-gray-eight.vercel.app/
