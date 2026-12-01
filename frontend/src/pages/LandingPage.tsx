@@ -115,7 +115,7 @@ export const LandingPage: React.FC = () => {
           <div className="relative mx-auto w-full max-w-xl lg:ml-auto">
             <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-lime-200/70 blur-3xl" />
             <div className="absolute -bottom-12 -left-8 h-48 w-48 rounded-full bg-emerald-200/70 blur-3xl" />
-            <div className="relative rotate-1 rounded-[2rem] border border-white/80 bg-white/75 p-3 shadow-[0_35px_100px_-45px_rgba(15,55,42,0.38)] backdrop-blur sm:p-5">
+            <div className="relative rounded-[2rem] border border-white/80 bg-white/75 p-3 shadow-[0_35px_100px_-45px_rgba(15,55,42,0.38)] backdrop-blur sm:p-5">
               <div className="rounded-[1.5rem] bg-[#f3f5ef] p-5 sm:p-7">
                 <div className="flex items-start justify-between gap-4">
                   <div>
