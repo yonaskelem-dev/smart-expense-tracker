@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import ErrorMessage from "../components/ErrorMessage";
+import PasswordInput from "../components/PasswordInput";
 import { validateEmailFormat } from "../utils/validateEmail";
 
 export const Login: React.FC = () => {
@@ -112,10 +113,9 @@ export const Login: React.FC = () => {
             >
               Password
             </label>
-            <input
+            <PasswordInput
               id="password"
               name="password"
-              type="password"
               autoComplete="current-password"
               required
               value={password}

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import ErrorMessage from "../components/ErrorMessage";
+import PasswordInput from "../components/PasswordInput";
 import { validateEmailFormat } from "../utils/validateEmail";
 
 export const Register: React.FC = () => {
@@ -150,10 +151,9 @@ export const Register: React.FC = () => {
             >
               Password (min. 8 characters)
             </label>
-            <input
+            <PasswordInput
               id="password"
               name="password"
-              type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -169,10 +169,9 @@ export const Register: React.FC = () => {
             >
               Confirm password
             </label>
-            <input
+            <PasswordInput
               id="confirmPassword"
               name="confirmPassword"
-              type="password"
               required
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}

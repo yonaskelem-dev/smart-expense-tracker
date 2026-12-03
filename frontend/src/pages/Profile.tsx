@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import authService from "../services/authService";
 import Loading from "../components/Loading";
 import ErrorMessage from "../components/ErrorMessage";
+import PasswordInput from "../components/PasswordInput";
 
 const Profile: React.FC = () => {
   const { user, updateUser, logout } = useAuth();
@@ -330,8 +331,7 @@ const Profile: React.FC = () => {
                   <label className="block text-sm font-medium text-slate-700 mb-2">
                     Current password
                   </label>
-                  <input
-                    type="password"
+                  <PasswordInput
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
                     autoComplete="current-password"
@@ -343,8 +343,7 @@ const Profile: React.FC = () => {
                   <label className="block text-sm font-medium text-slate-700 mb-2">
                     New password
                   </label>
-                  <input
-                    type="password"
+                  <PasswordInput
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     autoComplete="new-password"
@@ -356,8 +355,7 @@ const Profile: React.FC = () => {
                   <label className="block text-sm font-medium text-slate-700 mb-2">
                     Confirm new password
                   </label>
-                  <input
-                    type="password"
+                  <PasswordInput
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     autoComplete="new-password"
