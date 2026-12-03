@@ -191,6 +191,8 @@ after changing CORS settings.
 3. Select the **Vite** framework preset.
 4. Confirm the build command is `npm run build`.
 5. Confirm the output directory is `dist`.
+   The frontend's `vercel.json` rewrites direct route requests to `index.html`
+   so React Router can handle refreshed and directly opened pages.
 6. Add this frontend environment variable:
 
 | Name | Value |
